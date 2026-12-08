@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: empinfo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: empinfo
+  template:
+    metadata:
+      labels:
+        app: empinfo
+    spec:
+      containers:
+        - name: empinfo
+          image: baniregistry.azurecr.io/empinfo:v1
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: empinfo-db-secret
